@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Aryana!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #4a1c40 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+        /* Contract Styles */
+        .contract-paper {
+            background: #fff0f5;
+            color: #5a2d42;
+            font-family: 'Courier New', Courier, monospace;
+            border: 2px dashed #d8bfd8;
+        }
+        .stamp-animation {
+            animation: stamp 0.4s cubic-bezier(0.6, 0.04, 0.98, 0.335) forwards;
+            display: block !important;
+        }
+        @keyframes stamp {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(3) rotate(-15deg); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-15deg); }
+        }
+        
+        /* Floating Hearts */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 6s infinite ease-in-out;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+        
+        /* Effects */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 192, 203, 0.7), 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Love Tank Heart */
+        .heart-shape {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            margin: 0 auto;
+            position: relative;
+            clip-path: path('M50 88.9L16.7 55.6C7.2 46.1 7.2 30.9 16.7 21.4s24.7-9.5 34.2 0L50 20.5l-0.9 0.9 34.2-34.2c9.5-9.5 24.7-9.5 34.2 0s9.5 24.7 0 34.2L50 88.9z');
+            transform: scale(1.5);
+        }
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ec4899; /* Pink-500 */
+            transition: height 0.2s ease-out;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center relative pb-12">
+
+    <!-- Floating Background Hearts -->
+    <div id="heart-container" class="absolute inset-0 pointer-events-none overflow-hidden h-full w-full fixed"></div>
+
+    <!-- GATEKEEPER: Love Contract (Entry Requirement) -->
+    <div id="gatekeeper" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1a0b2e] p-4 text-center">
+        <div class="glass-card p-6 w-full max-w-md relative overflow-hidden shadow-2xl border-pink-400/30">
+            <h2 class="text-xl tracking-widest uppercase text-pink-300 mb-2">Attention Aryana</h2>
+            <h1 class="romantic-font text-4xl mb-6">Security Check 🔒</h1>
+            <p class="mb-4 text-sm text-pink-100">You must accept the terms of our relationship for 2026 to proceed.</p>
+            
+            <div class="contract-paper p-4 rounded-lg text-left text-sm h-64 overflow-y-auto mb-6 shadow-inner custom-scrollbar">
+                <p class="font-bold mb-4 border-b border-pink-300 pb-2 text-center text-lg">OFFICIAL LOVE AGREEMENT</p>
+                <ul class="list-disc pl-4 space-y-3">
+                    <li>I, Aryana, hereby agree to love you even more in 2026.</li>
+                    <li>I accept that your jokes are funny (even when they aren't).</li>
+                    <li>I promise to share my food (even the good bites).</li>
+                    <li>I admit that you are the best boyfriend in the world.</li>
+                    <li>I agree to go on at least one spontaneous adventure this month.</li>
+                    <li>I promise to send cute selfies whenever requested.</li>
+                    <li>I will not get mad if you steal the blankets.</li>
+                    <li>I agree to be the "Little Spoon" at least 50% of the time.</li>
+                    <li>I promise to support your dreams (and your questionable fashion choices).</li>
+                    <li>I acknowledge that I am stuck with you for the long haul.</li>
+                    <li><strong>Refund Policy:</strong> No refunds on kisses given. All sales final.</li>
+                </ul>
+            </div>
+            
+            <div class="flex items-center justify-center space-x-2 mb-6 bg-white/10 p-3 rounded-lg hover:bg-white/20 transition cursor-pointer" onclick="document.getElementById('contract-check').click()">
+                <input type="checkbox" id="contract-check" class="w-6 h-6 accent-pink-500 rounded cursor-pointer">
+                <label for="contract-check" class="text-base cursor-pointer select-none font-semibold">I accept these terms ❤️</label>
+            </div>
+        
+            <button onclick="enterSite()" id="sign-btn" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg w-full transform transition active:scale-95 text-lg">
+                Sign & Enter ✍️
+            </button>
+        
+            <!-- Hidden Stamp -->
+            <div id="stamp-mark" class="hidden absolute top-1/2 left-1/2 border-8 border-red-600 text-red-600 font-bold text-4xl p-6 rounded-lg z-50 bg-white/95 backdrop-blur-sm whitespace-nowrap shadow-2xl" style="transform: translate(-50%, -50%) rotate(-15deg);">
+                ACCESS GRANTED <br><span class="text-lg block text-center font-normal text-black mt-2">Love Verified</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT (Hidden Initially) -->
+    <main id="main-content" class="hidden z-10 w-full max-w-md px-4 py-8 flex flex-col items-center text-center space-y-8">
+        
+        <!-- Header -->
+        <header class="mt-4">
+            <h2 class="text-xl tracking-widest uppercase text-pink-300 mb-2">My Everything</h2>
+            <h1 class="romantic-font text-6xl md:text-7xl glow-text mb-4">Aryana</h1>
+            <p class="text-pink-100 text-lg">Let's play some games for 2026!</p>
+        </header>
+
+        <!-- Countdown Section -->
+        <div class="glass-card p-6 w-full transform hover:scale-105 transition duration-300">
+            <h3 class="text-xl mb-4 font-semibold">Countdown to 2026</h3>
+            <div class="flex justify-center space-x-4 text-center" id="countdown">
+                <div>
+                    <div class="text-3xl font-bold" id="hours">00</div>
+                    <div class="text-xs uppercase text-pink-200">Hours</div>
+                </div>
+                <div class="text-2xl font-bold">:</div>
+                <div>
+                    <div class="text-3xl font-bold" id="minutes">00</div>
+                    <div class="text-xs uppercase text-pink-200">Mins</div>
+                </div>
+                <div class="text-2xl font-bold">:</div>
+                <div>
+                    <div class="text-3xl font-bold" id="seconds">00</div>
+                    <div class="text-xs uppercase text-pink-200">Secs</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME 1: Love Quiz -->
+        <div class="glass-card p-6 w-full">
+            <h3 class="romantic-font text-3xl mb-4 text-pink-300">Couple Quiz 🧠</h3>
+            <div id="quiz-container" class="min-h-[160px] flex flex-col justify-center">
+                <!-- Question 1 -->
+                <div id="q1" class="quiz-step transition-all duration-300">
+                    <p class="mb-4 text-lg font-medium">1. Who is the lucky one in this relationship?</p>
+                    <div class="space-y-2">
+                        <button onclick="quizAnswer(1, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Aryana (Me) 💁‍♀️</button>
+                        <button onclick="quizAnswer(1, 'wrong')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">You (The Boyfriend) 🤵</button>
+                        <button onclick="quizAnswer(1, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Both of us! 🥰</button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div id="q2" class="quiz-step hidden transition-all duration-300">
+                    <p class="mb-4 text-lg font-medium">2. What is my favorite thing about you?</p>
+                    <div class="space-y-2">
+                        <button onclick="quizAnswer(2, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Your Smile 😊</button>
+                        <button onclick="quizAnswer(2, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Your Kindness ❤️</button>
+                        <button onclick="quizAnswer(2, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Everything! ✨</button>
+                    </div>
+                </div>
+                 
+                <!-- Question 3 -->
+                 <div id="q3" class="quiz-step hidden transition-all duration-300">
+                    <p class="mb-4 text-lg font-medium">3. Will you be mine forever?</p>
+                    <div class="space-y-2">
+                        <button onclick="quizAnswer(3, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Yes! 💍</button>
+                        <button onclick="quizAnswer(3, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Absolutely Yes! 💖</button>
+                    </div>
+                </div>
+
+                <!-- Success -->
+                <div id="quiz-success" class="hidden text-center animate-fade-in-up">
+                    <div class="text-5xl mb-2">🏆</div>
+                    <p class="text-xl font-bold text-pink-300">100% Score!</p>
+                    <p class="text-sm opacity-90">You know us perfectly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME 2: Fill the Love Tank -->
+        <div class="glass-card p-6 w-full text-center relative overflow-hidden">
+             <h3 class="romantic-font text-3xl mb-2 text-pink-300">The Love Tank</h3>
+             <p class="text-xs mb-4 text-pink-100 opacity-80">Tap the button fast to fill the heart!</p>
+             
+             <!-- Heart Container -->
+             <div class="relative w-24 h-24 mx-auto my-4">
+                 <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg transform scale-125">
+                     <mask id="heart-mask">
+                         <path d="M50 88.9L16.7 55.6C7.2 46.1 7.2 30.9 16.7 21.4s24.7-9.5 34.2 0L50 20.5l-0.9 0.9 34.2-34.2c9.5-9.5 24.7-9.5 34.2 0s9.5 24.7 0 34.2L50 88.9z" fill="white"/>
+                     </mask>
+                     <!-- Background -->
+                     <rect x="0" y="0" width="100" height="100" fill="rgba(255,255,255,0.2)" mask="url(#heart-mask)" />
+                     <!-- Liquid -->
+                     <rect id="heart-liquid" x="0" y="100" width="100" height="100" fill="#ec4899" mask="url(#heart-mask)" class="transition-all duration-200" />
+                 </svg>
+                 <div id="tank-percent" class="absolute inset-0 flex items-center justify-center font-bold text-lg pointer-events-none">0%</div>
+             </div>
+ 
+             <button onclick="fillHeart()" class="bg-gradient-to-r from-red-500 to-pink-600 active:scale-95 transform transition text-white font-bold py-3 px-8 rounded-full shadow-lg w-full">
+                 SEND KISSES! 💋
+             </button>
+         </div>
+
+        <!-- The "Big" Button -->
+        <div class="pt-8 w-full">
+            <button onclick="celebrate()" class="w-full bg-white text-purple-900 font-bold py-4 rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.8)] transition transform hover:-translate-y-1 relative overflow-hidden group">
+                <span class="relative z-10 flex items-center justify-center gap-2 text-xl">
+                    <span>❤️</span> Click for a Surprise <span>❤️</span>
+                </span>
+                <div class="absolute inset-0 bg-pink-100 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 opacity-20"></div>
+            </button>
+        </div>
+
+        <!-- Message Section -->
+        <div class="mt-8 text-sm text-pink-200/60 pb-8">
+            <p>Made with love for my favorite person.</p>
+        </div>
+
+    </main>
+
+    <!-- Modal for the Love Letter -->
+    <div id="love-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white text-gray-800 rounded-2xl max-w-sm w-full p-8 text-center relative transform transition-all scale-95 opacity-0" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            <h2 class="romantic-font text-4xl text-pink-600 mb-4">Happy New Year!</h2>
+            <p class="mb-6 leading-relaxed">
+                Aryana, spending this past year with you has been the greatest gift. You are my happiness, my fun, and my love. I can't wait to make a million more memories with you in 2026.
+                <br><br>
+                <strong>I love you!</strong>
+            </p>
+            <button onclick="closeModal()" class="bg-pink-500 text-white px-6 py-2 rounded-full hover:bg-pink-600 transition">
+                Love you too!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. GATEKEEPER / CONTRACT LOGIC ---
+        function enterSite() {
+            const checkbox = document.getElementById('contract-check');
+            const stamp = document.getElementById('stamp-mark');
+            const btn = document.getElementById('sign-btn');
+            const gatekeeper = document.getElementById('gatekeeper');
+            const mainContent = document.getElementById('main-content');
+
+            if(!checkbox.checked) {
+                btn.classList.add('animate-bounce');
+                setTimeout(() => btn.classList.remove('animate-bounce'), 500);
+                alert("You MUST accept the terms to continue! It's the law! 👮‍♂️");
+                return;
+            }
+
+            // Disable button
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+            
+            // Show Stamp
+            stamp.classList.remove('hidden');
+            stamp.classList.add('stamp-animation');
+
+            // Confetti
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.5 },
+                colors: ['#FF0000', '#FF69B4', '#FFD700'],
+                zIndex: 60
+            });
+
+            // Transition to Main Site
+            setTimeout(() => {
+                gatekeeper.style.opacity = '0';
+                gatekeeper.style.transition = 'opacity 1s ease';
+                
+                setTimeout(() => {
+                    gatekeeper.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    mainContent.classList.add('fade-in');
+                    
+                    // Extra confetti for arrival
+                    confetti({
+                        particleCount: 50,
+                        spread: 60,
+                        origin: { y: 0.3 }
+                    });
+                }, 1000);
+            }, 1500);
+        }
+
+        // --- 2. QUIZ LOGIC ---
+        function quizAnswer(qNum, type) {
+            if (type === 'wrong') {
+                alert("Try again! 😜");
+                return;
+            }
+            
+            // Hide current
+            document.getElementById('q' + qNum).classList.add('hidden');
+            
+            // Show next or success
+            const next = qNum + 1;
+            const nextEl = document.getElementById('q' + next);
+            
+            if (nextEl) {
+                nextEl.classList.remove('hidden');
+            } else {
+                document.getElementById('quiz-success').classList.remove('hidden');
+                confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+            }
+        }
+
+        // --- 3. LOVE TANK LOGIC ---
+        let loveLevel = 0;
+        function fillHeart() {
+            if (loveLevel >= 100) return;
+
+            loveLevel += 10; 
+            if (loveLevel > 100) loveLevel = 100;
+            
+            const yValue = 100 - loveLevel;
+            document.getElementById('heart-liquid').setAttribute('y', yValue);
+            document.getElementById('tank-percent').innerText = loveLevel + "%";
+
+            if (loveLevel === 100) {
+                document.getElementById('tank-percent').innerText = "FULL! ❤️";
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff0000', '#ff69b4']
+                });
+                setTimeout(() => {
+                    loveLevel = 0;
+                    document.getElementById('heart-liquid').setAttribute('y', 100);
+                    document.getElementById('tank-percent').innerText = "0%";
+                }, 3000);
+            }
+        }
+
+        // --- GENERAL ANIMATIONS ---
+        function createHearts() {
+            const container = document.getElementById('heart-container');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Countdown Logic
+        function updateCountdown() {
+            const now = new Date();
+            let target = new Date('January 1, 2026 00:00:00');
+            if (now > target) {
+                target = new Date();
+                target.setHours(24, 0, 0, 0); 
+            }
+            const diff = target - now;
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Celebration Modal
+        function celebrate() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff0000', '#ffa500', '#ffffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff0000', '#ffa500', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+            const modal = document.getElementById('love-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('love-modal');
+            const content = document.getElementById('modal-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+    </script>
+</body>
+</html>
