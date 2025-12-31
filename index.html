@@ -88,8 +88,18 @@
 </head>
 <body class="min-h-screen flex flex-col items-center relative pb-12">
 
+    <!-- Audio Element (Make sure 'music.mp3' exists in the folder) -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
     <!-- Floating Background Hearts -->
     <div id="heart-container" class="absolute inset-0 pointer-events-none overflow-hidden h-full w-full fixed"></div>
+
+    <!-- Music Control (Visible after entry) -->
+    <button id="music-btn" onclick="toggleMusic()" class="hidden fixed top-4 right-4 z-50 bg-white/20 backdrop-blur-md p-2 rounded-full border border-white/30 text-white hover:bg-white/30 transition">
+        🎵
+    </button>
 
     <!-- GATEKEEPER: Love Contract (Entry Requirement) -->
     <div id="gatekeeper" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1a0b2e] p-4 text-center">
@@ -115,10 +125,11 @@
                 </ul>
             </div>
             
-            <div class="flex items-center justify-center space-x-2 mb-6 bg-white/10 p-3 rounded-lg hover:bg-white/20 transition cursor-pointer" onclick="document.getElementById('contract-check').click()">
+            <!-- FIXED CHECKBOX: Wrapped in label for better clicking -->
+            <label class="flex items-center justify-center space-x-2 mb-6 bg-white/10 p-3 rounded-lg hover:bg-white/20 transition cursor-pointer select-none">
                 <input type="checkbox" id="contract-check" class="w-6 h-6 accent-pink-500 rounded cursor-pointer">
-                <label for="contract-check" class="text-base cursor-pointer select-none font-semibold">I accept these terms ❤️</label>
-            </div>
+                <span class="text-base font-semibold">I accept these terms ❤️</span>
+            </label>
         
             <button onclick="enterSite()" id="sign-btn" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-full shadow-lg w-full transform transition active:scale-95 text-lg">
                 Sign & Enter ✍️
@@ -162,49 +173,7 @@
             </div>
         </div>
 
-        <!-- GAME 1: Love Quiz -->
-        <div class="glass-card p-6 w-full">
-            <h3 class="romantic-font text-3xl mb-4 text-pink-300">Couple Quiz 🧠</h3>
-            <div id="quiz-container" class="min-h-[160px] flex flex-col justify-center">
-                <!-- Question 1 -->
-                <div id="q1" class="quiz-step transition-all duration-300">
-                    <p class="mb-4 text-lg font-medium">1. Who is the lucky one in this relationship?</p>
-                    <div class="space-y-2">
-                        <button onclick="quizAnswer(1, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Aryana (Me) 💁‍♀️</button>
-                        <button onclick="quizAnswer(1, 'wrong')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">You (The Boyfriend) 🤵</button>
-                        <button onclick="quizAnswer(1, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Both of us! 🥰</button>
-                    </div>
-                </div>
-
-                <!-- Question 2 -->
-                <div id="q2" class="quiz-step hidden transition-all duration-300">
-                    <p class="mb-4 text-lg font-medium">2. What is my favorite thing about you?</p>
-                    <div class="space-y-2">
-                        <button onclick="quizAnswer(2, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Your Smile 😊</button>
-                        <button onclick="quizAnswer(2, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Your Kindness ❤️</button>
-                        <button onclick="quizAnswer(2, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Everything! ✨</button>
-                    </div>
-                </div>
-                 
-                <!-- Question 3 -->
-                 <div id="q3" class="quiz-step hidden transition-all duration-300">
-                    <p class="mb-4 text-lg font-medium">3. Will you be mine forever?</p>
-                    <div class="space-y-2">
-                        <button onclick="quizAnswer(3, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Yes! 💍</button>
-                        <button onclick="quizAnswer(3, 'correct')" class="w-full bg-white/10 hover:bg-pink-500/50 py-3 rounded-lg transition border border-white/20">Absolutely Yes! 💖</button>
-                    </div>
-                </div>
-
-                <!-- Success -->
-                <div id="quiz-success" class="hidden text-center animate-fade-in-up">
-                    <div class="text-5xl mb-2">🏆</div>
-                    <p class="text-xl font-bold text-pink-300">100% Score!</p>
-                    <p class="text-sm opacity-90">You know us perfectly.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- GAME 2: Fill the Love Tank -->
+        <!-- GAME: Fill the Love Tank -->
         <div class="glass-card p-6 w-full text-center relative overflow-hidden">
              <h3 class="romantic-font text-3xl mb-2 text-pink-300">The Love Tank</h3>
              <p class="text-xs mb-4 text-pink-100 opacity-80">Tap the button fast to fill the heart!</p>
@@ -269,6 +238,8 @@
             const btn = document.getElementById('sign-btn');
             const gatekeeper = document.getElementById('gatekeeper');
             const mainContent = document.getElementById('main-content');
+            const music = document.getElementById('bg-music');
+            const musicBtn = document.getElementById('music-btn');
 
             if(!checkbox.checked) {
                 btn.classList.add('animate-bounce');
@@ -284,6 +255,10 @@
             // Show Stamp
             stamp.classList.remove('hidden');
             stamp.classList.add('stamp-animation');
+
+            // Play Music
+            music.volume = 0.5;
+            music.play().catch(e => console.log("Audio play failed (user interaction needed or file missing):", e));
 
             // Confetti
             confetti({
@@ -303,6 +278,7 @@
                     gatekeeper.classList.add('hidden');
                     mainContent.classList.remove('hidden');
                     mainContent.classList.add('fade-in');
+                    musicBtn.classList.remove('hidden'); // Show music button
                     
                     // Extra confetti for arrival
                     confetti({
@@ -314,25 +290,18 @@
             }, 1500);
         }
 
-        // --- 2. QUIZ LOGIC ---
-        function quizAnswer(qNum, type) {
-            if (type === 'wrong') {
-                alert("Try again! 😜");
-                return;
-            }
-            
-            // Hide current
-            document.getElementById('q' + qNum).classList.add('hidden');
-            
-            // Show next or success
-            const next = qNum + 1;
-            const nextEl = document.getElementById('q' + next);
-            
-            if (nextEl) {
-                nextEl.classList.remove('hidden');
+        // --- 2. MUSIC TOGGLE ---
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-btn');
+            if (music.paused) {
+                music.play();
+                btn.innerText = "🎵";
+                btn.style.opacity = "1";
             } else {
-                document.getElementById('quiz-success').classList.remove('hidden');
-                confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+                music.pause();
+                btn.innerText = "🔇";
+                btn.style.opacity = "0.5";
             }
         }
 
